@@ -1,0 +1,420 @@
+/* nishil.ca — layout and type modelled on jasontruman.ca
+   (Heebo, near-black canvas, light headings, orange accent, single column) */
+
+:root {
+  --bg: #030303;
+  --footer-bg: #212934;
+  --body: #a8abb4;
+  --heading: #ffffff;
+  --accent: #ff7e00;
+  --sep: rgba(226, 226, 226, 0.1);
+  --muted: #7c8089;
+
+  --font: "Heebo", Arial, Helvetica, sans-serif;
+  --measure: 1100px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  color: var(--heading);
+  font-family: var(--font);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 9vw, 80px);
+  line-height: 1.2;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4.6vw, 44px);
+  line-height: 1.26;
+  margin: 0 0 1.1em;
+}
+
+h3 {
+  font-size: clamp(1.4rem, 3vw, 28px);
+  line-height: 1.32;
+  margin: 1em 0 1em;
+}
+
+h4 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0 0 0.25em;
+}
+
+p { margin: 0 0 1.2em; }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+a:hover,
+a:focus-visible { border-bottom-color: var(--accent); }
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- skip link ---------- */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: #0a0a0a;
+  padding: 0.6rem 1rem;
+  z-index: 10;
+  border: 0;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* ---------- shell ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 56px 0;
+  border-top: 1px solid var(--sep);
+}
+
+section:first-of-type { border-top: 0; }
+
+/* ---------- masthead ---------- */
+
+.masthead {
+  text-align: center;
+  padding: 88px 0 64px;
+}
+
+.avatar {
+  width: 190px;
+  height: 190px;
+  margin: 0 auto 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  background: #11161d;
+  border: 1px solid var(--sep);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* initials monogram shows through until a photo loads */
+.avatar::after {
+  content: "NK";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 3.5rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.avatar img { position: relative; z-index: 1; }
+.avatar img[hidden] { display: none; }
+
+.masthead h1 { margin-bottom: 0.35em; }
+
+.tagline {
+  font-size: clamp(1.1rem, 2.4vw, 1.375rem);
+  font-weight: 300;
+  color: var(--heading);
+  max-width: 34ch;
+  margin: 0 auto 2.25em;
+}
+
+.meta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75em;
+  align-items: center;
+}
+
+.meta-stack p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* phone number rendered as an image to keep it out of plain-text scrapers */
+.phone-img {
+  display: inline-block;
+  vertical-align: middle;
+  margin-top: 0.35em;
+}
+
+.roles {
+  color: var(--heading);
+  font-weight: 300;
+}
+
+.credentials {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.actions {
+  margin-top: 2.5em;
+}
+
+.btn {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  padding: 0.7em 1.8em;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--accent);
+  color: #0a0a0a;
+}
+
+/* ---------- lists ---------- */
+
+.plain-list,
+.detail-list,
+.bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plain-list li,
+.bullets li {
+  position: relative;
+  padding-left: 1.35em;
+  margin-bottom: 0.5em;
+}
+
+.plain-list li::before,
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.82em;
+  width: 7px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* two-up list for skills / tldr */
+.cols-2 {
+  columns: 2;
+  column-gap: 56px;
+}
+
+.cols-2 li { break-inside: avoid; }
+
+/* category rows: label + values */
+.detail-list li {
+  padding: 1.1em 0;
+  border-bottom: 1px solid var(--sep);
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 8px 32px;
+}
+
+.detail-list li:first-child { padding-top: 0; }
+.detail-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.detail-list dt,
+.label {
+  color: var(--heading);
+  font-weight: 400;
+}
+
+/* competency blocks with a lead-in heading */
+.competencies li {
+  padding: 0 0 1.6em;
+  margin: 0;
+}
+
+.competencies li:last-child { padding-bottom: 0; }
+
+.competencies p { margin: 0; }
+
+/* ---------- experience ---------- */
+
+.role {
+  padding-bottom: 8px;
+}
+
+.role + .role {
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid var(--sep);
+}
+
+.role h3 { margin-top: 0; }
+
+.role-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.5em;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  margin: -0.6em 0 1.6em;
+}
+
+.role-meta .job-title {
+  color: var(--accent);
+  font-size: 1.0625rem;
+}
+
+.role-meta .sep { color: var(--sep); }
+
+.role-stack {
+  margin: -1.1em 0 1.6em;
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- education / volunteer ---------- */
+
+.record {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 32px;
+  padding: 1.4em 0;
+  border-bottom: 1px solid var(--sep);
+}
+
+.record:first-of-type { padding-top: 0; }
+.record:last-of-type { border-bottom: 0; }
+
+.record .school {
+  color: var(--heading);
+  font-weight: 400;
+}
+
+.record .award { grid-column: 1; }
+
+.record .year {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  text-align: right;
+  align-self: start;
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  background: var(--footer-bg);
+  color: #ffffff;
+  padding: 64px 0;
+  margin-top: 40px;
+}
+
+.site-footer a { color: rgba(255, 255, 255, 0.8); }
+.site-footer a:hover { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.8); }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.footer-grid p { margin: 0; }
+
+.colophon {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 860px) {
+  .cols-2 { columns: 1; }
+
+  .detail-list li { grid-template-columns: 1fr; gap: 2px; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+
+  .masthead { padding: 56px 0 44px; }
+
+  .avatar { width: 150px; height: 150px; }
+
+  section { padding: 44px 0; }
+
+  .record { grid-template-columns: 1fr; }
+
+  .record .year { grid-row: auto; grid-column: 1; text-align: left; }
+}
+
+/* ---------- print ---------- */
+
+@media print {
+  :root { --bg: #fff; --body: #222; --heading: #000; --accent: #a04e00; --sep: #ddd; }
+
+  body { font-size: 11pt; line-height: 1.5; }
+
+  .skip-link,
+  .actions,
+  .site-footer { display: none; }
+
+  section { padding: 18pt 0; break-inside: avoid; }
+
+  h1 { font-size: 28pt; }
+  h2 { font-size: 16pt; }
+  h3 { font-size: 13pt; }
+
+  a { color: inherit; border: 0; }
+}
